@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zorvyn Finance Dashboard
 
-## Getting Started
+A clean, interactive, and responsive finance dashboard interface built to evaluate frontend development skills. It focuses on well-structured components, data management on the frontend, and a premium user experience.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### 1. Dashboard Overview
+- **Summary Cards**: At-a-glance view of Total Balance, Monthly Income, and Monthly Expenses.
+- **Visualizations**: 
+  - **Balance Trend**: Time-based area chart showing account balance over time.
+  - **Spending Breakdown**: Categorical pie chart showing distribution of expenses.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Transactions Section
+- **Comprehensive List**: View all transactions with details like Date, Description, Amount, Category, and Status.
+- **Interactive Controls**:
+  - Filter transactions by Category.
+  - Sort transactions by Date or Amount.
+  - Search transactions by Description.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Basic Role-Based UI (RBAC Simulation)
+- The header includes a user dropdown to switch between **Admin** and **Viewer** roles.
+- **Viewer**: Read-only access to the dashboard.
+- **Admin**: Can view insights, add new transactions via an interactive modal, and access more detailed administrative views.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Insights Section
+- Contextual insights appear dynamically (e.g., notifying Admins about the highest spending category like 'Shopping' to help optimize savings).
 
-## Learn More
+### 5. State Management & Persistence
+- **React Context API**: Centralized state management for transactions, current filters, user roles, and dashboard data.
+- **Local Storage**: Data persistence guarantees that your transactions, dark mode preferences, and UI states survive browser reloads.
 
-To learn more about Next.js, take a look at the following resources:
+### 6. Optional Enhancements Completed
+- **Dark Mode**: Fully functional theme toggler with a FOUC (Flash of Unstyled Content) free experience.
+- **CSV Export**: Instantly generate and download a `.csv` file of your current transaction data via native Browser APIs.
+- **Multi-Page Architecture**: Implemented native Next.js routing for dedicated `/transactions` and `/accounts` pages.
+- **Smooth Animations**: Tailored interface transitions and modal entry/exit logic.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Technical Approach & Setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This project was built using **Next.js (App Router)** and **Tailwind CSS v4** for rapid, scalable component styling. It is entirely frontend-driven with mock data used for demonstration purposes. 
 
-## Deploy on Vercel
+### Prerequisites
+- Node.js (v18+)
+- `pnpm` (or `npm`/`yarn`)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Installation & Running Locally
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Clone the repository / Navigate to the directory**
+   ```bash
+   cd finance-dashboard
+   ```
+
+2. **Install dependencies**
+   ```bash
+   pnpm install
+   ```
+
+3. **Run the development server**
+   ```bash
+   pnpm run dev
+   ```
+
+4. **View the Application**
+   Open [http://localhost:3000](http://localhost:3000) in your browser to interact with the dashboard.
