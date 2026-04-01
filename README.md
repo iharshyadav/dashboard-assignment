@@ -1,6 +1,9 @@
 # Zorvyn Finance Dashboard
 
+https://github.com/user-attachments/assets/b03e0331-436d-4108-ac08-98682e5fe364
+
 A clean, interactive, and responsive finance dashboard interface built to evaluate frontend development skills. It focuses on well-structured components, data management on the frontend, and a premium user experience.
+
 
 ## Features
 
