@@ -3,28 +3,36 @@
 import React from 'react';
 import { useTheme } from './ThemeProvider';
 import { useDashboard, Role } from '@/context/DashboardContext';
-import { Bell, Search, Moon, Sun, User } from 'lucide-react';
+import { Bell, Search, Moon, Sun, User, Menu } from 'lucide-react';
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
-  const { role, setRole, searchQuery, setSearchQuery } = useDashboard();
+  const { role, setRole, searchQuery, setSearchQuery, setIsMobileMenuOpen } = useDashboard();
 
   return (
-    <header className="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 md:px-8 shrink-0">
-      <div className="relative flex items-center max-w-sm w-full">
-        <Search className="absolute left-3 text-slate-400" size={18} />
-        <input 
-          type="text" 
-          placeholder="Search transactions..." 
-          className="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg h-9 pl-10 pr-4 text-sm focus:ring-2 focus:ring-blue-500 outline-none text-slate-900 dark:text-slate-100"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
+    <header className="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 md:px-8 shrink-0 gap-4">
+      <div className="flex items-center gap-3 flex-1 max-w-sm w-full">
+        <button 
+          className="md:hidden text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 p-2 rounded-lg -ml-2"
+          onClick={() => setIsMobileMenuOpen(true)}
+        >
+          <Menu size={20} />
+        </button>
+        <div className="relative flex items-center w-full">
+          <Search className="absolute left-3 text-slate-400" size={18} />
+          <input
+            type="text"
+            placeholder="Search..."
+            className="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg h-9 pl-10 pr-4 text-sm focus:ring-2 focus:ring-blue-500 outline-none text-slate-900 dark:text-slate-100"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </div>
       </div>
 
-      <div className="flex items-center gap-3">
-        <button 
-          onClick={toggleTheme} 
+      <div className="flex items-center gap-2 md:gap-3 shrink-0">
+        <button
+          onClick={toggleTheme}
           className="w-9 h-9 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
         >
           {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
@@ -54,9 +62,16 @@ export function Header() {
               </svg>
             </div>
           </div>
-          <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-blue-400 text-white flex items-center justify-center shadow-sm">
+          <button 
+            className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-blue-400 text-white flex items-center justify-center shadow-sm relative transition-transform hover:scale-105 active:scale-95"
+            onClick={() => setRole(role === 'Admin' ? 'Viewer' : 'Admin')}
+            title={`Toggle Role (Current: ${role})`}
+          >
             <User size={20} />
-          </div>
+            <span className="md:hidden absolute -bottom-1 -right-1 bg-slate-900 text-white border-2 border-white dark:border-slate-800 text-[9px] font-bold px-1 rounded-sm tracking-tighter">
+              {role === 'Admin' ? 'ADM' : 'VIEW'}
+            </span>
+          </button>
         </div>
       </div>
     </header>

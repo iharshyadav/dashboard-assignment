@@ -12,6 +12,7 @@ interface DashboardState {
   sortColumn: keyof Transaction | null;
   sortDirection: 'asc' | 'desc';
   transactions: Transaction[];
+  isMobileMenuOpen: boolean;
 }
 
 type Action =
@@ -20,7 +21,8 @@ type Action =
   | { type: 'SET_CATEGORY_FILTER'; payload: string }
   | { type: 'SET_SORT'; payload: { column: keyof Transaction; direction: 'asc' | 'desc' } }
   | { type: 'ADD_TRANSACTION'; payload: Transaction }
-  | { type: 'SET_TRANSACTIONS'; payload: Transaction[] };
+  | { type: 'SET_TRANSACTIONS'; payload: Transaction[] }
+  | { type: 'SET_MOBILE_MENU_OPEN'; payload: boolean };
 
 const initialState: DashboardState = {
   role: 'Viewer',
@@ -29,6 +31,7 @@ const initialState: DashboardState = {
   sortColumn: 'date',
   sortDirection: 'desc',
   transactions: mockTransactions,
+  isMobileMenuOpen: false,
 };
 
 function dashboardReducer(state: DashboardState, action: Action): DashboardState {
@@ -45,6 +48,8 @@ function dashboardReducer(state: DashboardState, action: Action): DashboardState
       return { ...state, transactions: [action.payload, ...state.transactions] };
     case 'SET_TRANSACTIONS':
       return { ...state, transactions: action.payload };
+    case 'SET_MOBILE_MENU_OPEN':
+      return { ...state, isMobileMenuOpen: action.payload };
     default:
       return state;
   }
@@ -56,6 +61,7 @@ interface DashboardContextType extends DashboardState {
   setCategoryFilter: (category: string) => void;
   setSort: (column: keyof Transaction, direction: 'asc' | 'desc') => void;
   addTransaction: (transaction: Omit<Transaction, 'id' | 'date'>) => void;
+  setIsMobileMenuOpen: (isOpen: boolean) => void;
   filteredAndSortedTransactions: Transaction[];
 }
 
@@ -123,6 +129,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
     setSearchQuery: (query: string) => dispatch({ type: 'SET_SEARCH_QUERY', payload: query }),
     setCategoryFilter: (category: string) => dispatch({ type: 'SET_CATEGORY_FILTER', payload: category }),
     setSort: (column: keyof Transaction, direction: 'asc' | 'desc') => dispatch({ type: 'SET_SORT', payload: { column, direction } }),
+    setIsMobileMenuOpen: (isOpen: boolean) => dispatch({ type: 'SET_MOBILE_MENU_OPEN', payload: isOpen }),
     addTransaction: (tx: Omit<Transaction, 'id' | 'date'>) => {
       const newTx: Transaction = {
         ...tx,
